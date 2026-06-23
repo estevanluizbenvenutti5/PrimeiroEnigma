@@ -1,0 +1,186 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #203a43;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+  height: 100vh;           /* altura da tela */
+
+  padding: 20px;
+}
+
+/* MAIN */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #7dd3fc;
+}
+
+header p {
+  color: #ccc;
+  font-size: 1rem;
+}
+
+/* TITULOS */
+#TITULO {
+  font-size: 4rem;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+#TITULO2 {
+  font-size: 2rem;
+  color: #fbcfe8;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+#TITULO3 {
+  font-size: 1.5rem;
+  color: #7dd3fc;
+  margin-bottom: 20px;
+}
+
+/* LINKS */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ENIGMAS GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARDS */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  color: #fbcfe8;
+  margin-bottom: 10px;
+}
+
+.card .hint {
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+.card .answer {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: #7dd3fc;
+  transition: max-height 0.3s ease, padding 0.2s;
+}
+
+.card .answer.open {
+  max-height: 200px;
+  padding-top: 10px;
+}
+
+/* BOTÕES */
+button {
+  background: linear-gradient(90deg, #7dd3fc, #fbcfe8);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #203a43;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* TEXTOS ESPECIAIS */
+.texto2 {
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  color: rgb(129, 129, 143);
+}
+
+/* DIVS PERSONALIZADAS */
+.minhadiv {
+  width: 300px;
+  height: 200px;
+
+  background-color: #7dd3fc;
+  border: 2px solid #0284c7;
+  border-radius: 15px;
+
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+/* MENSAGEM */
+.mensagem {
+  display: none;
+  margin-top: 20px;
+  padding: 10px;
+
+  background: #d1fae5;
+  border: 1px solid #10b981;
+  border-radius: 8px;
+
+  color: #065f46;
+  font-weight: bold;
+}
+
+img {
+  width: 200px;
+  height: auto;
+  margin: 50px;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtude e sabedoria</title>
+    <link rel="stylesheet" href="enigma1.css">
+</head>
+<body>
+    <main>
+    <h2>Para ofender um homem forte, diga uma mentira, para ofender um homem fraco diga uma verdade</h2>
+    <br />
+    <h3>Digite a palavra correta</h3>
+  <input type="text" id="userInput" placeholder="Digite aqui">
+  <button onclick="verificar()">Enviar</button>
+
+  <div id="message"></div>
+
+  <script>
+    function verificar() {
+      const input = document.getElementById('userInput').value.trim();
+      //PALAVRA CERTA
+      const palavraCorreta = "Aurélio"; //palavra correta
+      const message = document.getElementById('message');
+      const palavraQuaseCorreta = "Marco Aurélio"
+
+      if(input.toLowerCase() === palavraCorreta.toLowerCase()) {
+        // Palavra correta → redireciona para outra página
+        window.location.href = "enigmaQ6.html";
+      }
+      
+       if(input.toLowerCase() === palavraQuaseCorreta.toLowerCase()) {
+        message.textContent = "2 nome";
+        message.style.color = "green";
+      
+      } else {
+        // Palavra incorreta → mostra mensagem
+        message.textContent = "INCORRETO!";
+        message.style.color = "red";
+      }
+    }
+
+    // Bloqueia menu de contexto (clique direito)
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Bloqueia teclas/atalhos comuns (F12, Ctrl+U, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12') e.preventDefault();
+      if (e.ctrlKey && e.key.toLowerCase() === 'u') e.preventDefault();
+      if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+  </script>
+    </main>
+</body>
+</html>

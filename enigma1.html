@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1ª do ultimo</title>
+    <link rel="stylesheet" href="enigma1.css">
+</head>
+<body>
+    <main>
+    <h2>66ª livros</h2>
+    <br>
+    <img src="Imagens/ENIG1 Apocalipse.png" alt="Apocalipse" width="400">
+
+
+    <br />
+    <h3 id="TITULO3">Digite a palavra correta</h3>
+  <input type="text" id="userInput" placeholder="Digite aqui">
+  <button onclick="verificar()">Enviar</button>
+
+  <div id="message"></div>
+
+
+  <script>
+    function verificar() {
+      const input = document.getElementById('userInput').value.trim();
+
+      //PALAVRA CERTA
+      const palavraCorreta = "revelação"; // palavra correta
+      const message = document.getElementById('message');
+
+      if(input.toLowerCase() === palavraCorreta.toLowerCase()) {
+        // Palavra correta → redireciona para outra página
+        window.location.href = "revelação.html";
+        history.pushState({}, "", "/revelação");
+      } else {
+        // Palavra incorreta → mostra mensagem
+        message.textContent = "INCORRETO!";
+        message.style.color = "red";
+
+        // Depois de 1,2 s , limpa a mensagem
+  setTimeout(() => {
+    message.textContent = "";
+  }, 1200);
+}
+      }
+
+// Bloqueios básicos (não são seguros de verdade)
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Bloqueia menu de contexto (clique direito)
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Bloqueia teclas/atalhos comuns (F12, Ctrl+U, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12') e.preventDefault();
+      if (e.ctrlKey && e.key.toLowerCase() === 'u') e.preventDefault();
+      if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+
+  </script>
+
+  
+    </main>
+</body>
+</html>

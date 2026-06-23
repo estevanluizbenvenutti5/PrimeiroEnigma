@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Não lugar</title>
+    <link rel="stylesheet" href="enigma1.css">
+</head>
+<body>
+    <main>
+        <p>Obs: o resultado pode conter espaço</p>
+        <br>
+        <hr>
+        <br>
+    <div>
+    <audio controls>
+    <source src="Audio/lugarsemsaida_morse_normal(1).mp3" type="audio/mpeg">
+</audio>
+<br>
+<br>
+<p>espaço "entre"</p>
+<br>
+</div>
+<input type="text" id="userInput" placeholder="Digite aqui">
+  <button onclick="verificar()">Enviar</button>
+  <div id="message"></div>
+
+    <script>
+    function verificar() {
+      const input = document.getElementById('userInput').value.trim();
+
+      //PALAVRA CERTA
+      const palavraCorreta = "O vazio"; // palavra correta
+      const message = document.getElementById('message');
+      const palavraQuaseCorreta = "backrooms" || "texto" || "formato";
+      /*const palavraQuaseCorreta2 = ; */
+
+      if(input.toLowerCase() === palavraCorreta.toLowerCase()) {
+        // Palavra correta → redireciona para outra página
+        window.location.href = "O vazio.html";
+        history.pushState({}, "", "/vazio");
+      } 
+      if(input.toLowerCase() === palavraQuaseCorreta.toLowerCase()) {
+        message.textContent = "Procure a palavra mais a fundo";
+        message.style.color = "green";
+        }
+        
+        /*if(input.toLowerCase() === palavraQuaseCorreta2.toLowerCase()) {
+        message.textContent = "Procure a palavra mais a fundo";
+        message.style.color = "green";*/
+        
+        else {
+        // Palavra incorreta → mostra mensagem
+        message.textContent = "INCORRETO!";
+        message.style.color = "red";
+      }
+
+        // Depois de 1,2 s , limpa a mensagem
+  setTimeout(() => {
+    message.textContent = "";
+  }, 1200);
+}
+      
+
+// Bloqueios básicos (não são seguros de verdade)
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Bloqueia menu de contexto (clique direito)
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Bloqueia teclas/atalhos comuns (F12, Ctrl+U, Ctrl+Shift+I/J/C)
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12') e.preventDefault();
+      if (e.ctrlKey && e.key.toLowerCase() === 'u') e.preventDefault();
+      if (e.ctrlKey && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) e.preventDefault();
+    });
+
+  </script>
+    </main>
+</body>
+</html>
